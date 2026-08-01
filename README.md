@@ -253,6 +253,19 @@ Example Request:
 
 ---
 
+## 🙏 Acknowledgements
+
+- Developed as part of the **CodeAlpha Artificial Intelligence Internship Program**.
+- Thanks to **CodeAlpha** for providing hands-on project opportunities and practical exposure to AI, Machine Learning, and Natural Language Processing concepts.
+- Inspired by the open-source community and the continuous advancement of AI technologies.
+
+Special thanks to the developers and maintainers of:
+- [NLTK](https://www.nltk.org/) for NLP processing tools.
+- [Scikit-learn](https://scikit-learn.org/) for machine learning algorithms.
+- [Flask](https://flask.palletsprojects.com/) for web application development.
+
+---
+
 ## 👩‍💻 Author
 
 **Faiza Soomro**

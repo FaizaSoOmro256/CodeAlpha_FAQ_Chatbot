@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniFAQ AI — Knowledge Assistant</title>
+    <meta name="description" content="AI-Powered FAQ Chatbot built with Python, NLTK, TF-IDF Vectorization, and Cosine Similarity.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="dark-theme">
+
+    <!-- Ambient Glowing Background Particles -->
+    <div class="ambient-glow bg-glow-1"></div>
+    <div class="ambient-glow bg-glow-2"></div>
+    <div class="ambient-glow bg-glow-3"></div>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand-header">
+                <div class="logo-text-box">FAQ</div>
+                <div class="brand-title">
+                    <h2>OmniFAQ <span>AI</span></h2>
+                    <p>NLP Assistant</p>
+                </div>
+            </div>
+
+            <button id="addFaqBtn" class="btn-primary-glow">
+                + Add Custom FAQ
+            </button>
+
+            <!-- FAQ Topic Filter -->
+            <div class="sidebar-section">
+                <div class="section-label">
+                    <span>Topic Categories</span>
+                </div>
+                <ul class="category-list" id="categoryList">
+                    <li class="active" data-category="all">
+                        <span>All Topics</span>
+                        <span class="badge" id="totalFaqBadge">0</span>
+                    </li>
+                    <!-- Categories will be dynamically injected here -->
+                </ul>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="sidebar-section">
+                <div class="section-label">
+                    <span>Quick Sample Questions</span>
+                </div>
+                <div class="quick-chips" id="quickChips">
+                    <button class="chip" data-query="What dataset are you trained on?">Trained dataset info</button>
+                    <button class="chip" data-query="How do I track my order?">Track my order</button>
+                    <button class="chip" data-query="What is your return policy?">Return policy</button>
+                    <button class="chip" data-query="How to reset my password?">Reset password</button>
+                    <button class="chip" data-query="Do you ship internationally?">International shipping</button>
+                    <button class="chip" data-query="Accepted payment methods">Payment options</button>
+                    <button class="chip" data-query="Contact live customer support">Live human support</button>
+                </div>
+            </div>
+
+            <!-- Model Live Status Card -->
+            <div class="model-status-card">
+                <div class="status-header">
+                    <span class="pulse-dot"></span>
+                    <span>NLP Model Active</span>
+                </div>
+                <div class="status-body">
+                    <div class="metric-row">
+                        <span>Engine:</span>
+                        <strong>NLTK + TF-IDF</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Matching:</span>
+                        <strong>Cosine Similarity</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>Vocabulary:</span>
+                        <strong id="vocabSizeMetric">-- terms</strong>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT INTERFACE -->
+        <main class="chat-main">
+            
+            <!-- CHAT HEADER -->
+            <header class="chat-header">
+                <div class="header-info">
+                    <div class="bot-avatar-header">BOT</div>
+                    <div>
+                        <div class="title-row">
+                            <h3>FAQ Knowledge Bot</h3>
+                            <span class="engine-badge">Python NLP</span>
+                        </div>
+                        <p class="subtitle">Ask any question about orders, shipping, accounts, returns & policies</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="text-action-btn" id="clearChatBtn" title="Clear Conversation">Clear Chat</button>
+                    <button class="text-action-btn" id="soundToggleBtn" title="Toggle Sound Effects">Sound: On</button>
+                    <button class="text-action-btn" id="showStatsModalBtn" title="View Model Analytics">Analytics</button>
+                </div>
+            </header>
+
+            <!-- MESSAGES CONTAINER -->
+            <div class="messages-container" id="messagesContainer">
+                
+                <!-- Welcome Message -->
+                <div class="message-wrapper bot-message">
+                    <div class="avatar bot-avatar">BOT</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">OmniFAQ AI</span>
+                            <span class="time-stamp">Just now</span>
+                        </div>
+                        <div class="message-body">
+                            <p>Hello! I am your AI Knowledge Assistant powered by <strong>Python NLTK</strong> and <strong>TF-IDF Cosine Similarity</strong>.</p>
+                            <p>How can I help you today? You can choose a quick question from the sidebar or type anything below!</p>
+                        </div>
+                        <div class="message-footer">
+                            <span class="confidence-tag tag-high">System Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CHAT INPUT CONTAINER -->
+            <div class="input-container">
+                <form id="chatForm" class="chat-form">
+                    <div class="input-wrapper">
+                        <input type="text" id="userInput" placeholder="Ask a question (e.g., 'How long does shipping take?')" autocomplete="off" required>
+                        <button type="submit" id="sendBtn" class="send-btn" title="Send Message">Send</button>
+                    </div>
+                </form>
+                <div class="input-footer-info">
+                    <span>Python Preprocessed (Stopwords Removal + WordNet Lemmatizer)</span>
+                    <span>Similarity Cutoff: 15%</span>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL: ADD CUSTOM FAQ -->
+    <div class="modal-overlay" id="addFaqModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Add Custom FAQ Entry</h3>
+                <button class="modal-close" id="closeAddModal">&times;</button>
+            </div>
+            <form id="addFaqForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="newCategory">Category</label>
+                        <select id="newCategory" required>
+                            <option value="Orders & Billing">Orders & Billing</option>
+                            <option value="Shipping & Delivery">Shipping & Delivery</option>
+                            <option value="Returns & Refunds">Returns & Refunds</option>
+                            <option value="Account & Security">Account & Security</option>
+                            <option value="Technical Support">Technical Support</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="newQuestion">Question</label>
+                        <input type="text" id="newQuestion" placeholder="e.g. Can I change my delivery address?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newAnswer">Answer</label>
+                        <textarea id="newAnswer" rows="4" placeholder="Enter full response text..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="newTags">Tags (Comma-separated keywords)</label>
+                        <input type="text" id="newTags" placeholder="address, delivery, change, location">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelAddBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Train & Save FAQ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: STATS & MODEL ANALYTICS -->
+    <div class="modal-overlay" id="statsModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>NLP Model Analytics</h3>
+                <button class="modal-close" id="closeStatsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4 id="statTotalFaqs">0</h4>
+                        <p>Total Stored FAQs</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 id="statTotalQueries">0</h4>
+                        <p>Total User Queries</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 id="statSuccessful">0</h4>
+                        <p>High-Confidence Matches</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 id="statAvgConfidence">0%</h4>
+                        <p>Avg Match Confidence</p>
+                    </div>
+                </div>
+                
+                <div class="pipeline-details">
+                    <h4>Active NLP Preprocessing & Dataset Details</h4>
+                    <ul>
+                        <li><strong>Training Dataset:</strong> Custom E-Commerce & Customer Support Domain Dataset (Orders, Shipping, Returns, Accounts, Support) + Dynamic User Entries</li>
+                        <li><strong>Tokenization:</strong> NLTK <code>word_tokenize</code></li>
+                        <li><strong>Stopword Removal:</strong> NLTK English Corpora</li>
+                        <li><strong>Lemmatization:</strong> NLTK <code>WordNetLemmatizer</code> (Noun & Verb)</li>
+                        <li><strong>Vectorization:</strong> Scikit-Learn <code>TfidfVectorizer</code> (Unigrams & Bigrams)</li>
+                        <li><strong>Similarity Metric:</strong> Cosine Similarity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

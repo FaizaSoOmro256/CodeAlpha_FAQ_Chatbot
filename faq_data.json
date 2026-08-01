@@ -1,0 +1,249 @@
+[
+  {
+    "id": 1,
+    "category": "Orders & Billing",
+    "question": "How can I track my order status?",
+    "answer": "You can track your order by logging into your account, navigating to 'My Orders', and clicking on 'Track Package'. You will also receive an email with a tracking link once your order ships.",
+    "tags": [
+      "track",
+      "order",
+      "status",
+      "shipping",
+      "package"
+    ]
+  },
+  {
+    "id": 2,
+    "category": "Orders & Billing",
+    "question": "What payment methods do you accept?",
+    "answer": "We accept major credit cards (Visa, MasterCard, American Express), PayPal, Apple Pay, Google Pay, and Klarna pay-in-4 installments.",
+    "tags": [
+      "payment",
+      "credit card",
+      "paypal",
+      "apple pay",
+      "buy now pay later"
+    ]
+  },
+  {
+    "id": 3,
+    "category": "Orders & Billing",
+    "question": "Can I cancel or modify my order after placing it?",
+    "answer": "Orders can be modified or cancelled within 30 minutes of placement. Go to 'My Orders' and select 'Cancel Order'. After 30 minutes, processing starts and changes are no longer guaranteed.",
+    "tags": [
+      "cancel",
+      "modify",
+      "change",
+      "order",
+      "edit"
+    ]
+  },
+  {
+    "id": 4,
+    "category": "Orders & Billing",
+    "question": "How do I request a invoice or receipt?",
+    "answer": "Tax invoices are automatically emailed to you upon purchase completion. You can also download PDF invoices anytime under 'Order History' in your account settings.",
+    "tags": [
+      "invoice",
+      "receipt",
+      "billing",
+      "tax",
+      "pdf"
+    ]
+  },
+  {
+    "id": 5,
+    "category": "Shipping & Delivery",
+    "question": "What are your shipping rates and delivery times?",
+    "answer": "Standard shipping takes 3-5 business days ($5.99 or free on orders over $50). Express shipping takes 1-2 business days ($14.99). International shipping takes 7-14 business days.",
+    "tags": [
+      "shipping",
+      "delivery",
+      "cost",
+      "rates",
+      "time",
+      "speed",
+      "express"
+    ]
+  },
+  {
+    "id": 6,
+    "category": "Shipping & Delivery",
+    "question": "Do you ship internationally?",
+    "answer": "Yes, we ship to over 80 countries worldwide! Customs fees and import duties are calculated at checkout for eligible countries.",
+    "tags": [
+      "international",
+      "worldwide",
+      "global",
+      "customs",
+      "countries"
+    ]
+  },
+  {
+    "id": 7,
+    "category": "Shipping & Delivery",
+    "question": "What happens if my package is lost or damaged during shipping?",
+    "answer": "If your order arrives damaged or fails to arrive within the estimated timeframe, contact support immediately with your order ID. We will issue a free replacement or full refund.",
+    "tags": [
+      "lost",
+      "damaged",
+      "broken",
+      "missing",
+      "refund",
+      "replacement"
+    ]
+  },
+  {
+    "id": 8,
+    "category": "Returns & Refunds",
+    "question": "What is your return policy?",
+    "answer": "We offer a 30-day money-back guarantee for all unused items in their original packaging. Return shipping is free for domestic customer orders.",
+    "tags": [
+      "return",
+      "policy",
+      "refund",
+      "30 days",
+      "guarantee",
+      "exchange"
+    ]
+  },
+  {
+    "id": 9,
+    "category": "Returns & Refunds",
+    "question": "How long does it take to process a refund?",
+    "answer": "Once we receive your returned package, inspect it, and approve the request, refunds are issued within 3-5 business days back to your original payment method.",
+    "tags": [
+      "refund",
+      "processing",
+      "time",
+      "money back",
+      "bank"
+    ]
+  },
+  {
+    "id": 10,
+    "category": "Account & Security",
+    "question": "How do I reset my password if I forgot it?",
+    "answer": "Click on 'Sign In' at the top right, select 'Forgot Password?', enter your registered email address, and follow the link sent to your inbox to reset your password.",
+    "tags": [
+      "password",
+      "reset",
+      "forgot",
+      "account",
+      "login"
+    ]
+  },
+  {
+    "id": 11,
+    "category": "Account & Security",
+    "question": "How can I enable Two-Factor Authentication (2FA)?",
+    "answer": "Go to Account Settings > Security > Two-Factor Authentication. Scan the QR code using your preferred authenticator app (Google Authenticator or Authy) and enter the verification code.",
+    "tags": [
+      "2fa",
+      "two factor",
+      "security",
+      "authenticator",
+      "verification"
+    ]
+  },
+  {
+    "id": 12,
+    "category": "Account & Security",
+    "question": "How do I update my email address or personal details?",
+    "answer": "Navigate to Profile Settings in your dashboard to update your name, email, address, or phone number. Email changes require verification via confirmation email.",
+    "tags": [
+      "email",
+      "profile",
+      "update",
+      "details",
+      "change address"
+    ]
+  },
+  {
+    "id": 13,
+    "category": "Technical Support",
+    "question": "Why is the website or app running slowly?",
+    "answer": "Try clearing your browser cache and cookies, disabling ad-blockers or VPNs, or switching to an updated browser like Chrome or Firefox. Check our status page at status.example.com.",
+    "tags": [
+      "slow",
+      "bug",
+      "technical",
+      "cache",
+      "browser",
+      "loading"
+    ]
+  },
+  {
+    "id": 14,
+    "category": "Technical Support",
+    "question": "How can I contact live human customer support?",
+    "answer": "You can reach our live support team 24/7 via live chat in the bottom right corner, by email at support@example.com, or call us toll-free at 1-800-555-0199.",
+    "tags": [
+      "human",
+      "agent",
+      "support",
+      "contact",
+      "email",
+      "phone",
+      "call"
+    ]
+  },
+  {
+    "id": 15,
+    "category": "Technical Support",
+    "question": "Is my payment information safe and secure?",
+    "answer": "Yes! We use bank-grade 256-bit SSL encryption and PCI-DSS Level 1 compliance to ensure your payment details are completely secure and encrypted.",
+    "tags": [
+      "security",
+      "safety",
+      "ssl",
+      "pci",
+      "credit card safety",
+      "encryption"
+    ]
+  },
+  {
+    "id": 16,
+    "category": "Orders & Billing",
+    "question": "Do you offer student discounts?",
+    "answer": "Yes, students get 15% off with UNIDAYS.",
+    "tags": [
+      "student",
+      "discount"
+    ]
+  },
+  {
+    "id": 17,
+    "category": "General",
+    "question": "What dataset are you trained on?",
+    "answer": "I am trained on a collected dataset of topic FAQs (questions and answers covering Orders, Shipping, Returns, Accounts, and Support) formatted in JSON. You can also dynamically add custom FAQ entries formatted in JSON at any time!",
+    "tags": [
+      "dataset",
+      "trained",
+      "data",
+      "training",
+      "knowledge",
+      "source",
+      "corpus",
+      "model",
+      "json"
+    ]
+  },
+  {
+    "id": 18,
+    "category": "General",
+    "question": "Where did you take this data from?",
+    "answer": "The data was collected from domain FAQs related to products and customer support topics, and then formatted as structured JSON records containing question, answer, category, and keyword tag attributes.",
+    "tags": [
+      "where",
+      "take",
+      "source",
+      "get",
+      "origin",
+      "dataset",
+      "collect",
+      "json",
+      "format"
+    ]
+  }
+]

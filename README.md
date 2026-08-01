@@ -1,79 +1,273 @@
-# FAQ Chatbot
+# 🤖 FAQ Chatbot
 
-A lightweight FAQ chatbot that matches user questions against a JSON-based knowledge base using **NLTK preprocessing + TF-IDF vectorization + Cosine Similarity**. Available as both a Flask web API and an interactive CLI.
+<p align="center">
 
-## Features
+An AI-powered FAQ chatbot that uses Natural Language Processing (NLP) to understand user queries and retrieve the most relevant answers using TF-IDF Vectorization and Cosine Similarity.
 
-- Text preprocessing pipeline: lowercasing, punctuation stripping, NLTK tokenization, stop-word removal, WordNet lemmatization
-- TF-IDF vectorization (unigrams + bigrams) over FAQ questions, tags, and categories
-- Cosine-similarity matching with a configurable confidence threshold
-- Suggests related questions when no confident match is found
-- Dynamically add new FAQs at runtime — the model retrains automatically
-- Auto-reloads the FAQ dataset if `faq_data.json` changes on disk
-- Usage metrics (total queries, match rate, average confidence)
+</p>
 
-## Project Structure
+<p align="center">
+
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Flask-Backend-black?style=for-the-badge&logo=flask"/>
+<img src="https://img.shields.io/badge/NLP-NLTK-green?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/ML-TF--IDF-orange?style=for-the-badge&logo=scikitlearn"/>
+<img src="https://img.shields.io/badge/Similarity-Cosine%20Similarity-purple?style=for-the-badge"/>
+
+</p>
+
+## 📑 Table of Contents
+
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [Artificial Intelligence Concepts](#-artificial-intelligence-concepts)
+- [Technology Stack](#-technology-stack)
+- [System Architecture](#-system-architecture)
+- [Project Structure](#-project-structure)
+- [Installation & Setup](#-installation--setup)
+- [Running the Application](#-running-the-application)
+- [API Documentation](#-api-documentation)
+- [Future Enhancements](#-future-enhancements)
+- [Author](#-author)
+- [License](#-license)
+
+---
+
+## 📌 Overview
+
+FAQ Chatbot is an intelligent question-answering system designed to provide accurate responses by matching user queries with a structured FAQ knowledge base.
+
+The chatbot applies Natural Language Processing techniques to clean and analyze text, converts questions into numerical representations using TF-IDF, and identifies the most relevant answer through Cosine Similarity scoring.
+
+The application supports:
+
+- 🌐 Flask-based web interface
+- 💻 Interactive command-line interface
+
+
+---
+
+## ✨ Key Features
+
+- NLP-based question understanding
+- Text preprocessing pipeline
+- Tokenization and stop-word removal
+- WordNet lemmatization
+- TF-IDF vectorization with unigrams and bigrams
+- Cosine similarity-based matching
+- Configurable confidence threshold
+- Related question suggestions
+- Dynamic FAQ addition
+- Automatic model retraining
+- FAQ dataset auto-refresh
+- Query performance statistics
+
+
+---
+
+## 🧠 Artificial Intelligence Concepts
+
+This project demonstrates practical implementation of:
+
+- Natural Language Processing (NLP)
+- Text preprocessing
+- Feature extraction
+- TF-IDF Vectorization
+- Information Retrieval
+- Similarity-based Classification
+- Knowledge Base Question Answering
+
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | Flask |
+| NLP Processing | NLTK |
+| Machine Learning | Scikit-learn |
+| Vectorization | TF-IDF |
+| Matching Algorithm | Cosine Similarity |
+| Data Storage | JSON |
+| Frontend | HTML, CSS, JavaScript |
+
+
+---
+
+## 🏗️ System Architecture
 
 ```
-.
-├── app.py            # Flask web server and REST API
-├── cli_app.py         # Interactive terminal client
-├── nlp_engine.py       # Core NLP matching engine (NLTK + TF-IDF + cosine similarity)
-├── faq_data.json       # FAQ knowledge base (question, answer, category, tags)
-├── requirements.txt
-└── templates/
-    └── index.html      # Web UI (not included — add your own, see note below)
+User Query
+     |
+     ↓
+Text Preprocessing
+     |
+     ↓
+Tokenization & Lemmatization
+     |
+     ↓
+TF-IDF Feature Extraction
+     |
+     ↓
+Cosine Similarity Matching
+     |
+     ↓
+Most Relevant FAQ Response
 ```
 
-## Setup
+
+---
+
+## 📂 Project Structure
+
+```
+CodeAlpha_FAQ_Chatbot
+│
+├── app.py                  # Flask web server and REST API
+├── cli_app.py              # Command-line chatbot interface
+├── nlp_engine.py           # NLP processing and matching engine
+├── faq_data.json           # FAQ knowledge base
+├── requirements.txt        # Project dependencies
+│
+├── templates/
+│   └── index.html          # Web interface
+│
+└── static/
+    ├── css/
+    │   └── styles.css
+    │
+    └── js/
+        └── main.js
+```
+
+
+---
+
+## ⚙️ Installation & Setup
+
+### Clone Repository
+
+```bash
+git clone https://github.com/FaizaSoOmro256/CodeAlpha_FAQ_Chatbot.git
+```
+
+### Navigate to Project Directory
+
+```bash
+cd CodeAlpha_FAQ_Chatbot
+```
+
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-NLTK resources (`punkt`, `punkt_tab`, `stopwords`, `wordnet`) are downloaded automatically on first run if not already present.
 
-## Usage
+NLTK resources are automatically downloaded when required:
 
-### Web app
+- punkt
+- punkt_tab
+- stopwords
+- wordnet
+
+
+---
+
+## 🚀 Running the Application
+
+
+### Web Application
+
+Start Flask server:
 
 ```bash
 python app.py
 ```
 
-Then open `http://127.0.0.1:5000`.
+Access the application:
 
-> **Note:** `app.py` renders `templates/index.html`, which is not part of this repository. Add your own `templates/index.html` before running the web server, or the `/` route will raise a `TemplateNotFound` error.
+```
+http://127.0.0.1:5000
+```
 
-### CLI
+
+### Command Line Interface
+
+Run:
 
 ```bash
 python cli_app.py
 ```
 
-Commands inside the CLI:
-- Type any question to get a match
-- `stats` — show model statistics
-- `list` — list all stored FAQs
-- `add` — add a new FAQ interactively
-- `exit` / `quit` / `q` — quit
 
-## API Endpoints (`app.py`)
+Available commands:
 
-| Method | Endpoint          | Description                                  |
-|--------|-------------------|-----------------------------------------------|
-| GET    | `/`               | Web UI                                        |
-| POST   | `/api/chat`       | Send `{"query": "..."}`, get best match       |
-| GET    | `/api/faqs`       | List all FAQs and categories                  |
-| POST   | `/api/faqs/add`   | Add a new FAQ (`question`, `answer`, `category`, `tags`) |
-| GET    | `/api/stats`      | Engine and usage statistics                   |
+```
+stats  → Display chatbot statistics
 
-## Known Issues & Fixes
+list   → Show available FAQs
 
-- **Fixed:** `cli_app.py` previously initialized `NLPEngine()` with the default relative path `"faq_data.json"`, which silently failed to load the dataset (0 FAQs, no error) whenever the CLI was launched from a directory other than the project root. It now resolves the path relative to the script location, the same way `app.py` does.
-- **Not fixed (needs your input):** `templates/index.html` is missing — required for the web UI to render.
-- **Worth hardening before production:** `/api/faqs/add` has no authentication, so any caller can write to the FAQ dataset.
+add    → Add a new FAQ entry
 
-## Security Scan Note
+exit   → Close application
+```
 
-All uploaded files were checked for hidden references to AI coding tools/editors (e.g. Cursor, Antigravity, Copilot, Windsurf) and for hidden/invisible Unicode characters. None were found — the code and data are clean.
+
+---
+
+## 🔌 API Documentation
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Load chatbot interface |
+| POST | `/api/chat` | Submit user query |
+| GET | `/api/faqs` | Retrieve FAQ list |
+| POST | `/api/faqs/add` | Add new FAQ |
+| GET | `/api/stats` | Retrieve usage statistics |
+
+
+Example Request:
+
+```json
+{
+    "query": "How can I reset my password?"
+}
+```
+
+
+---
+
+## 🔮 Future Enhancements
+
+- Transformer-based semantic search
+- Large Language Model integration
+- Voice-based interaction
+- Multi-language support
+- Database-backed FAQ management
+- User authentication system
+- Analytics dashboard
+
+
+---
+
+## 👩‍💻 Author
+
+**Faiza Soomro**
+
+Python Developer | AI & Machine Learning Enthusiast
+
+GitHub:
+https://github.com/FaizaSoOmro256
+
+LinkedIn:
+https://www.linkedin.com/in/faiza-shafi-muhammad-a1a92325b/
+
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
